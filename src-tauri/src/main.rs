@@ -18,5 +18,5 @@ fn open_book(path:String)->Result<String,String>{
  fs::read_to_string(path).map_err(|e|e.to_string())
 }
 fn main(){
- tauri::Builder::default().plugin(tauri_plugin_dialog::init()).plugin(tauri_plugin_updater::Builder::new().build()).plugin(tauri_plugin_process::init()).invoke_handler(tauri::generate_handler![save_book,open_book]).run(tauri::generate_context!()).expect("BookStudio");
+ tauri::Builder::default().plugin(tauri_plugin_dialog::init()).plugin(tauri_plugin_process::init()).invoke_handler(tauri::generate_handler![save_book,open_book]).setup(|app| { use tauri::Manager; let cfg = app.config().plugins.0.get("updater"); if cfg.and_then(|v| v.get("pubkey")).and_then(|v| v.as_str()).is_some_and(|s| !s.trim().is_empty()) { if let Err(e) = app.handle().plugin(tauri_plugin_updater::Builder::new().build()) { eprintln!("Updater: {e}"); } } Ok(()) }).run(tauri::generate_context!()).unwrap_or_else(|e| { let p = std::env::temp_dir().join("BookStudio-startup.log"); let _ = fs::write(p, e.to_string()); eprintln!("{e}"); });
 }

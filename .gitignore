@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src-tauri/target/
+*.bookstudio
+*.bookstudio.bak
+*.key
+*.key.pub
+.env

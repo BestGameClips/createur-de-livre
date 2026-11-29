@@ -34,7 +34,7 @@ $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([html()],{type:'
 $('print').onclick=()=>{capture();const p=document.createElement('div');p.id='printbook';p.innerHTML='<h1>'+escape(book.title)+'</h1><p>'+escape(book.author)+'</p>'+book.chapters.map(c=>'<section><h2>'+escape(c.title)+'</h2>'+safe(c.html)+'</section>').join('');document.body.append(p);window.print();p.remove();};
 function theme(t){document.documentElement.dataset.theme=t;localStorage.setItem('theme',t);}
 theme(localStorage.getItem('theme')||'light');$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-async function updates(manual=false){try{const u=await check();if(u&&confirm('Version '+u.version+' disponible. Enregistrer et installer ?')){if(!await leave())return;await u.downloadAndInstall();await relaunch();}else if(!u&&manual)alert('Aucune mise à jour disponible');}catch(e){if(manual)alert('Mises à jour indisponibles : '+e);}}
+async function updates(manual=false){try{const u=await check();if(u&&confirm('Version '+u.version+' disponible. Enregistrer et installer ?')){if(!await leave())return;await u.downloadAndInstall();await relaunch();}else if(!u&&manual)alert('Aucune mise à jour disponible');}catch(e){if(manual)alert('Mises à jour indisponibles : signature non configurée ou connexion indisponible. Consulte GitHub Releases. '+e);}}
 $('update').onclick=()=>updates(true);setTimeout(()=>updates(),5000);
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveNow();}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
